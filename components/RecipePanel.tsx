@@ -3,22 +3,21 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Leaf, Egg, Droplet, UtensilsCrossed, Check } from "lucide-react";
+import type { Recipe } from "@/lib/types";
 
-const INGREDIENTS = [
-  { icon: <Leaf className="w-3.5 h-3.5" />, name: "신김치 1컵" },
-  { icon: <UtensilsCrossed className="w-3.5 h-3.5" />, name: "밥 1공기" },
-  { icon: <Egg className="w-3.5 h-3.5" />, name: "계란 1개" },
-  { icon: <Droplet className="w-3.5 h-3.5" />, name: "참기름 1스푼" },
+const ICONS = [
+  <Leaf className="w-3.5 h-3.5" key="leaf" />,
+  <UtensilsCrossed className="w-3.5 h-3.5" key="utensil" />,
+  <Egg className="w-3.5 h-3.5" key="egg" />,
+  <Droplet className="w-3.5 h-3.5" key="droplet" />,
 ];
 
-const STEPS = [
-  "팬에 기름을 두르고 파를 볶아 파기름을 냅니다.",
-  "잘게 썬 신김치를 넣고 함께 볶아줍니다. (설탕 한 꼬집 추가)",
-  "밥을 넣고 주걱으로 가르듯 볶아줍니다.",
-  "참기름을 두르고 계란 후라이를 올려 완성합니다.",
-];
+interface RecipePanelProps {
+  ingredients: Recipe["ingredients"];
+  steps: Recipe["steps"];
+}
 
-export default function RecipePanel() {
+export default function RecipePanel({ ingredients, steps }: RecipePanelProps) {
   const [completedSteps, setCompletedSteps] = useState<Set<number>>(new Set());
   const [activeStep, setActiveStep] = useState(0);
 
@@ -28,8 +27,7 @@ export default function RecipePanel() {
       next.delete(idx);
     } else {
       next.add(idx);
-      // 다음 미완료 스텝으로 active 이동
-      const nextActive = STEPS.findIndex((_, i) => i > idx && !next.has(i));
+      const nextActive = steps.findIndex((_, i) => i > idx && !next.has(i));
       if (nextActive !== -1) setActiveStep(nextActive);
     }
     setCompletedSteps(next);
@@ -46,12 +44,12 @@ export default function RecipePanel() {
       >
         <h3 className="text-headline-md text-on-surface mb-md">준비물</h3>
         <div className="flex flex-wrap gap-sm">
-          {INGREDIENTS.map((item) => (
+          {ingredients.map((item, i) => (
             <span
               key={item.name}
               className="inline-flex items-center gap-xs px-3 py-1.5 rounded-full bg-secondary-container/30 text-on-secondary-container text-label-sm border border-secondary-container/50"
             >
-              {item.icon} {item.name}
+              {ICONS[i % ICONS.length]} {item.name}
             </span>
           ))}
         </div>
@@ -67,7 +65,7 @@ export default function RecipePanel() {
         <div className="flex items-center justify-between mb-md">
           <h3 className="text-headline-md text-on-surface">조리 순서</h3>
           <span className="text-label-sm text-on-surface-variant bg-surface-container-high px-2 py-1 rounded-md">
-            {completedSteps.size}/{STEPS.length} 완료
+            {completedSteps.size}/{steps.length} 완료
           </span>
         </div>
 
@@ -76,14 +74,14 @@ export default function RecipePanel() {
           <motion.div
             className="h-full bg-primary rounded-full"
             initial={{ width: 0 }}
-            animate={{ width: `${(completedSteps.size / STEPS.length) * 100}%` }}
+            animate={{ width: `${(completedSteps.size / steps.length) * 100}%` }}
             transition={{ duration: 0.4, ease: "easeOut" }}
           />
         </div>
 
         {/* 전체 완료 축하 */}
         <AnimatePresence>
-          {completedSteps.size === STEPS.length && (
+          {completedSteps.size === steps.length && (
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -98,7 +96,7 @@ export default function RecipePanel() {
         </AnimatePresence>
 
         <ul className="space-y-sm">
-          {STEPS.map((step, idx) => {
+          {steps.map((step, idx) => {
             const isDone = completedSteps.has(idx);
             const isActive = idx === activeStep && !isDone;
 

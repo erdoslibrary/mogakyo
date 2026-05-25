@@ -8,7 +8,10 @@ import RecipePanel from "@/components/RecipePanel";
 import LivePanel from "@/components/LivePanel";
 import Sidebar from "@/components/Sidebar";
 import { createClient } from "@/lib/supabase";
+import { getTodayRecipe } from "@/lib/recipe";
 import type { UserStatus } from "@/hooks/useUserSession";
+
+const todayRecipe = getTodayRecipe();
 
 export default function Home() {
   const [nickname, setNickname] = useState<string | null>(null);
@@ -75,7 +78,7 @@ export default function Home() {
         }`}
       >
         {/* Hero Section */}
-        <HeroSection onJoinClick={handleJoinClick} />
+        <HeroSection onJoinClick={handleJoinClick} recipeName={todayRecipe.name} />
 
         {/* Virtual Kitchen (6:4 Split View) */}
         {nickname && (
@@ -83,7 +86,7 @@ export default function Home() {
             className="flex flex-col lg:flex-row gap-gutter"
             id="dashboard"
           >
-            <RecipePanel />
+            <RecipePanel ingredients={todayRecipe.ingredients} steps={todayRecipe.steps} />
             <LivePanel
               nickname={nickname}
               onStatusChange={setCurrentStatus}

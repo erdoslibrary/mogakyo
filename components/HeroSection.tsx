@@ -6,9 +6,10 @@ import { motion } from "framer-motion";
 
 interface HeroSectionProps {
   onJoinClick: () => void;
+  recipeName: string;
 }
 
-export default function HeroSection({ onJoinClick }: HeroSectionProps) {
+export default function HeroSection({ onJoinClick, recipeName }: HeroSectionProps) {
   return (
     <section className="relative rounded-[32px] overflow-hidden min-h-[400px] flex items-center shadow-md border border-[#E8E4D8]">
       {/* Background Image */}
@@ -39,7 +40,7 @@ export default function HeroSection({ onJoinClick }: HeroSectionProps) {
         {/* Title */}
         <h2 className="text-display-lg text-on-surface mb-md leading-tight">
           오늘의 메뉴는{" "}
-          <span className="text-primary font-bold">[김치볶음밥]</span>
+          <span className="text-primary font-bold">[{recipeName}]</span>
           입니다.
         </h2>
 

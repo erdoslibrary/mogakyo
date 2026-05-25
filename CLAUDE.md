@@ -1,5 +1,12 @@
 # CLAUDE.md — 오늘의 주방 (Today's Kitchen)
 
+## 현재 작업: feat/recipe
+
+구현 대상: `md/feature_recipe_recommendation.md`  
+절대 수정 금지: `ChatRoom.tsx`, `UserBoard.tsx`, `LivePanel.tsx`, `hooks/useChatMessages.ts`, `hooks/useUserSession.ts`
+
+---
+
 ## 프로젝트 개요
 
 1인 가구를 위한 실시간 소셜 요리 플랫폼. 닉네임만으로 진입하고, Supabase Realtime으로 다른 유저의 요리 상태를 공유한다.

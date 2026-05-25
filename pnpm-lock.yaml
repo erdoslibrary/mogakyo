@@ -72,6 +72,9 @@ importers:
       prettier:
         specifier: ^3.8.3
         version: 3.8.3
+      speckit:
+        specifier: ^0.1.0
+        version: 0.1.0
       tailwindcss:
         specifier: ^4
         version: 4.2.4
@@ -3589,6 +3592,9 @@ packages:
   source-map@0.6.1:
     resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
     engines: {node: '>=0.10.0'}
+
+  speckit@0.1.0:
+    resolution: {integrity: sha512-KRjBj8oLmQc8MPcPeVaQLSLU3x3ju2PXdqjaDAIjxjp1pWY7lg3yNLa5ihU3bBHePNfeSImxzqTqKwT1D+KtJg==}
 
   sprintf-js@1.0.3:
     resolution: {integrity: sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==}
@@ -7353,6 +7359,8 @@ snapshots:
       source-map: 0.6.1
 
   source-map@0.6.1: {}
+
+  speckit@0.1.0: {}
 
   sprintf-js@1.0.3: {}
 

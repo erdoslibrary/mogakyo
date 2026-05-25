@@ -3,7 +3,6 @@
     "allow": [
       "Bash(pnpm:*)",
       "Bash(~/.local/lib/shellspec/shellspec:*)",
-      "Bash(/home/borlee/.local/lib/shellspec/shellspec:*)",
       "Bash(node:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
@@ -21,8 +20,5 @@
       "Bash(git checkout -b:*)",
       "Bash(rm -rf:*)"
     ]
-  },
-  "env": {
-    "PATH": "/goinfre/borlee/.nvm_storage/versions/node/v24.13.1/bin:/goinfre/borlee/.nvm_storage/versions/node/v18.20.8/bin:/goinfre/borlee/.npm_global/bin:/home/borlee/.local/lib/shellspec:/goinfre/borlee/antigravity_pkg/usr/share/antigravity/bin:/home/borlee/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"
   }
 }

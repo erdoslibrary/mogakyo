@@ -43,6 +43,25 @@ next-env.d.ts
 # Supabase local development
 /supabase/.branches/
 /supabase/.temp/
+/supabase/.env
+
+# Claude Code user-specific overrides (project settings.json은 커밋 가능)
+.claude/settings.local.json
+
+# Secret / credential files
+*.key
+*.p12
+*.pfx
+*.secret
+*service-account*.json
+*credentials*.json
+*serviceAccountKey*.json
+
+# Local DB files
+*.sqlite
+*.sqlite3
+*.db
+
 # IDEs and editors
 .vscode/*
 !.vscode/extensions.json

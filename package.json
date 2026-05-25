@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "shellspec spec/",
+    "test:step1": "shellspec spec/step1_recipes_json_spec.sh",
+    "test:step2": "shellspec spec/step2_recipe_lib_spec.sh",
+    "test:build": "shellspec spec/step5_build_spec.sh"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.3",
@@ -32,6 +36,7 @@
     "eslint-config-next": "16.2.5",
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.8.3",
+    "speckit": "^0.1.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vercel": "^53.2.0"

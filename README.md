@@ -126,7 +126,3 @@ pnpm dev
 아 재밌었당
 > - 제가 만든 건 아니지만, 큰 동기가 된 [온라인 모각코 서비스-잔디 심고 갈래?](https://commitplease.com/) 놀러오십셔~ 🫡
 <img width="2071" height="939" alt="image" src="https://github.com/user-attachments/assets/9f62930d-0d8c-4a10-af8d-89f11bc8c3a2" />
-
-## 현재 작업: feat/recipe
-구현 대상: md/feature_recipe_recommendation.md
-절대 수정 금지: ChatRoom.tsx, UserBoard.tsx, LivePanel.tsx, hooks/

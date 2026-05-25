@@ -7,10 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "~/.local/lib/shellspec/shellspec spec/",
-    "test:step1": "~/.local/lib/shellspec/shellspec spec/step1_recipes_json_spec.sh",
-    "test:step2": "~/.local/lib/shellspec/shellspec spec/step2_recipe_lib_spec.sh",
-    "test:build": "~/.local/lib/shellspec/shellspec spec/step5_build_spec.sh"
+    "test": "shellspec spec/",
+    "test:step1": "shellspec spec/step1_recipes_json_spec.sh",
+    "test:step2": "shellspec spec/step2_recipe_lib_spec.sh",
+    "test:build": "shellspec spec/step5_build_spec.sh"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.3",

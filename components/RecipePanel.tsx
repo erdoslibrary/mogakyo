@@ -74,14 +74,14 @@ export default function RecipePanel({ ingredients, steps }: RecipePanelProps) {
           <motion.div
             className="h-full bg-primary rounded-full"
             initial={{ width: 0 }}
-            animate={{ width: `${(completedSteps.size / steps.length) * 100}%` }}
+            animate={{ width: steps.length > 0 ? `${(completedSteps.size / steps.length) * 100}%` : "0%" }}
             transition={{ duration: 0.4, ease: "easeOut" }}
           />
         </div>
 
         {/* 전체 완료 축하 */}
         <AnimatePresence>
-          {completedSteps.size === steps.length && (
+          {steps.length > 0 && completedSteps.size === steps.length && (
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
